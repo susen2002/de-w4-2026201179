@@ -1,0 +1,5 @@
+.env
+*.db
+bronze/
+silver/
+__pycache__/
