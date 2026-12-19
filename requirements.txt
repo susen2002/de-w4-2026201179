@@ -1,0 +1,5 @@
+requests
+pandas
+pyarrow
+duckdb
+# Airflow ayrıca (WSL2/Docker) qurulur: apache-airflow
