@@ -212,3 +212,169 @@
 2026-12-19 18:43:24,586 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
 2026-12-19 18:43:24,624 INFO w4.load LOAD day=2026-11-07 upserted=6 gold_total=42
 2026-12-19 18:43:24,631 INFO w4.pipeline RUN_END from=2026-11-01 to=2026-11-07
+2026-12-19 19:16:32,756 INFO w4.extract EXTRACT start day=2026-11-03
+2026-12-19 19:16:32,769 INFO w4.retry REQ date=2026-11-03 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:32,790 WARNING w4.retry REQ date=2026-11-03 page=2 attempt=1 status=503 wait=2.79
+2026-12-19 19:16:35,584 WARNING w4.retry REQ date=2026-11-03 page=2 attempt=2 status=503 wait=4.30
+2026-12-19 19:16:39,895 INFO w4.retry REQ date=2026-11-03 page=2 attempt=3 status=200 wait=0.00
+2026-12-19 19:16:39,923 INFO w4.retry REQ date=2026-11-03 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:39,950 INFO w4.retry REQ date=2026-11-03 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:39,974 INFO w4.retry REQ date=2026-11-03 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:39,999 INFO w4.retry REQ date=2026-11-03 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:40,023 INFO w4.retry REQ date=2026-11-03 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:40,047 INFO w4.retry REQ date=2026-11-03 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:16:40,078 INFO w4.extract EXTRACT done day=2026-11-03 pages=8 rows=144
+2026-12-19 19:16:40,179 INFO airflow.sdk.definitions.dag [DAG TEST] end task task_id=extract map_index=-1
+2026-12-19 19:16:40,197 INFO airflow.sdk.definitions.dag [DAG TEST] starting task_id=transform map_index=-1
+2026-12-19 19:16:40,199 INFO airflow.sdk.definitions.dag [DAG TEST] running task <TaskInstance: week4_2026201179.transform manual__2026-12-19T15:16:26.416861+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28ee0-2f53-71fb-b974-3dde4a5f4aeb>
+2026-12-19 19:16:44,123 INFO w4.transform TRANSFORM silver day=2026-11-03 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:16:44,205 INFO airflow.sdk.definitions.dag [DAG TEST] end task task_id=transform map_index=-1
+2026-12-19 19:16:44,222 INFO airflow.sdk.definitions.dag [DAG TEST] starting task_id=load map_index=-1
+2026-12-19 19:16:44,224 INFO airflow.sdk.definitions.dag [DAG TEST] running task <TaskInstance: week4_2026201179.load manual__2026-12-19T15:16:26.416861+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a28ee0-2f54-7fc0-9f5a-70f138c0e615>
+2026-12-19 19:16:44,701 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:16:44,821 INFO w4.load LOAD day=2026-11-03 upserted=6 gold_total=42
+2026-12-19 19:16:44,917 INFO airflow.sdk.definitions.dag [DAG TEST] end task task_id=load map_index=-1
+2026-12-19 19:16:44,933 ERROR sqlalchemy.pool.impl.AsyncAdaptedQueuePool Exception closing connection <AdaptedConnection <aiosqlite.core.Connection object at 0x79aac94bf230>>
+Traceback (most recent call last):
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 372, in _close_connection
+    self._dialect.do_close(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 960, in do_close
+    dbapi_connection.close()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 248, in close
+    self._handle_exception(error)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 430, in _handle_exception
+    self._handle_exception_no_connection(self.dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 260, in _handle_exception_no_connection
+    super()._handle_exception_no_connection(dbapi, error)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 427, in _handle_exception_no_connection
+    raise error.with_traceback(exc_info[2])
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 236, in close
+    await_(self._connection.close())
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lamiye/af-venv/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 161, in await_
+    raise exc.MissingGreenlet(
+    ...<2 lines>...
+    )
+sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/21/xd2s)
+2026-12-19 19:29:40,286 INFO w4.extract EXTRACT start day=2026-11-02
+2026-12-19 19:29:40,312 WARNING w4.retry REQ date=2026-11-02 page=1 attempt=1 status=503 wait=2.03
+2026-12-19 19:29:40,342 INFO w4.retry REQ date=2026-11-01 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,371 INFO w4.retry REQ date=2026-11-01 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,398 INFO w4.retry REQ date=2026-11-01 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,426 INFO w4.retry REQ date=2026-11-01 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,452 WARNING w4.retry REQ date=2026-11-01 page=6 attempt=1 status=503 wait=2.02
+2026-12-19 19:29:40,784 INFO w4.extract EXTRACT start day=2026-12-19
+2026-12-19 19:29:40,792 INFO w4.retry REQ date=2026-12-19 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,810 INFO w4.retry REQ date=2026-12-19 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:40,828 WARNING w4.retry REQ date=2026-12-19 page=3 attempt=1 status=503 wait=2.03
+2026-12-19 19:29:42,353 INFO w4.retry REQ date=2026-11-02 page=1 attempt=2 status=200 wait=0.00
+2026-12-19 19:29:42,382 WARNING w4.retry REQ date=2026-11-02 page=2 attempt=1 status=429 wait=2.57
+2026-12-19 19:29:42,476 WARNING w4.retry REQ date=2026-11-01 page=6 attempt=2 status=503 wait=4.45
+2026-12-19 19:29:42,863 INFO w4.retry REQ date=2026-12-19 page=3 attempt=2 status=200 wait=0.00
+2026-12-19 19:29:42,892 WARNING w4.retry REQ date=2026-12-19 page=4 attempt=1 status=503 wait=2.46
+2026-12-19 19:29:44,958 WARNING w4.retry REQ date=2026-11-02 page=2 attempt=2 status=429 wait=2.15
+2026-12-19 19:29:45,363 INFO w4.retry REQ date=2026-12-19 page=4 attempt=2 status=200 wait=0.00
+2026-12-19 19:29:45,389 INFO w4.retry REQ date=2026-12-19 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:45,413 INFO w4.retry REQ date=2026-12-19 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:45,433 INFO w4.retry REQ date=2026-12-19 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:45,454 INFO w4.retry REQ date=2026-12-19 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:45,472 INFO w4.extract EXTRACT done day=2026-12-19 pages=8 rows=144
+2026-12-19 19:29:46,931 INFO w4.retry REQ date=2026-11-01 page=6 attempt=3 status=200 wait=0.00
+2026-12-19 19:29:46,968 INFO w4.retry REQ date=2026-11-01 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:47,006 WARNING w4.retry REQ date=2026-11-01 page=8 attempt=1 status=503 wait=2.33
+2026-12-19 19:29:47,127 WARNING w4.retry REQ date=2026-11-02 page=2 attempt=3 status=503 wait=8.24
+2026-12-19 19:29:48,288 INFO w4.transform TRANSFORM silver day=2026-12-19 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:29:49,341 INFO w4.retry REQ date=2026-11-01 page=8 attempt=2 status=200 wait=0.00
+2026-12-19 19:29:49,363 INFO w4.extract EXTRACT done day=2026-11-01 pages=8 rows=144
+2026-12-19 19:29:50,299 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:29:50,462 INFO w4.load LOAD day=2026-12-19 upserted=6 gold_total=48
+2026-12-19 19:29:51,510 INFO w4.transform TRANSFORM silver day=2026-11-01 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:29:53,402 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:29:53,491 INFO w4.load LOAD day=2026-11-01 upserted=6 gold_total=48
+2026-12-19 19:29:55,375 INFO w4.retry REQ date=2026-11-02 page=2 attempt=4 status=200 wait=0.00
+2026-12-19 19:29:55,398 INFO w4.retry REQ date=2026-11-02 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:55,424 INFO w4.retry REQ date=2026-11-02 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:55,452 INFO w4.retry REQ date=2026-11-02 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:55,481 INFO w4.retry REQ date=2026-11-02 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:55,502 INFO w4.retry REQ date=2026-11-02 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:29:55,530 WARNING w4.retry REQ date=2026-11-02 page=8 attempt=1 status=503 wait=2.06
+2026-12-19 19:29:57,600 INFO w4.retry REQ date=2026-11-02 page=8 attempt=2 status=200 wait=0.00
+2026-12-19 19:29:57,625 INFO w4.extract EXTRACT done day=2026-11-02 pages=8 rows=144
+2026-12-19 19:29:59,525 INFO w4.transform TRANSFORM silver day=2026-11-02 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:30:01,500 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:30:01,616 INFO w4.load LOAD day=2026-11-02 upserted=6 gold_total=48
+2026-12-19 19:39:24,014 INFO w4.extract EXTRACT start day=2026-11-07
+2026-12-19 19:39:24,036 INFO w4.extract EXTRACT start day=2026-11-04
+2026-12-19 19:39:24,052 INFO w4.retry REQ date=2026-11-07 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,053 INFO w4.retry REQ date=2026-11-06 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,055 INFO w4.retry REQ date=2026-11-04 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,062 INFO w4.extract EXTRACT start day=2026-11-05
+2026-12-19 19:39:24,073 INFO w4.retry REQ date=2026-11-07 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,081 INFO w4.retry REQ date=2026-11-06 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,082 INFO w4.retry REQ date=2026-11-04 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,099 INFO w4.retry REQ date=2026-11-05 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,104 INFO w4.retry REQ date=2026-11-07 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,109 INFO w4.retry REQ date=2026-11-03 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,116 WARNING w4.retry REQ date=2026-11-06 page=3 attempt=1 status=429 wait=2.97
+2026-12-19 19:39:24,133 INFO w4.retry REQ date=2026-11-05 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:24,139 WARNING w4.retry REQ date=2026-11-07 page=4 attempt=1 status=503 wait=2.10
+2026-12-19 19:39:24,141 WARNING w4.retry REQ date=2026-11-04 page=4 attempt=1 status=503 wait=2.13
+2026-12-19 19:39:24,155 WARNING w4.retry REQ date=2026-11-05 page=4 attempt=1 status=503 wait=2.65
+2026-12-19 19:39:26,246 INFO w4.retry REQ date=2026-11-07 page=4 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:26,266 INFO w4.retry REQ date=2026-11-07 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,279 INFO w4.retry REQ date=2026-11-04 page=4 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:26,288 INFO w4.retry REQ date=2026-11-07 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,305 INFO w4.retry REQ date=2026-11-04 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,307 WARNING w4.retry REQ date=2026-11-07 page=7 attempt=1 status=503 wait=2.04
+2026-12-19 19:39:26,325 INFO w4.retry REQ date=2026-11-04 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,346 INFO w4.retry REQ date=2026-11-04 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,368 INFO w4.retry REQ date=2026-11-04 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,387 INFO w4.extract EXTRACT done day=2026-11-04 pages=8 rows=144
+2026-12-19 19:39:26,810 WARNING w4.retry REQ date=2026-11-05 page=4 attempt=2 status=503 wait=4.46
+2026-12-19 19:39:26,845 INFO w4.retry REQ date=2026-11-03 page=4 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:26,865 INFO w4.retry REQ date=2026-11-03 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,890 INFO w4.retry REQ date=2026-11-03 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,915 INFO w4.retry REQ date=2026-11-03 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,933 INFO w4.retry REQ date=2026-11-03 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:26,949 INFO w4.extract EXTRACT done day=2026-11-03 pages=8 rows=144
+2026-12-19 19:39:27,096 WARNING w4.retry REQ date=2026-11-06 page=3 attempt=2 status=503 wait=4.71
+2026-12-19 19:39:28,170 INFO w4.transform TRANSFORM silver day=2026-11-04 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:39:28,349 INFO w4.retry REQ date=2026-11-07 page=7 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:28,375 WARNING w4.retry REQ date=2026-11-07 page=8 attempt=1 status=429 wait=2.41
+2026-12-19 19:39:29,291 INFO w4.transform TRANSFORM silver day=2026-11-03 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:39:30,483 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:39:30,665 INFO w4.load LOAD day=2026-11-04 upserted=6 gold_total=48
+2026-12-19 19:39:30,791 INFO w4.retry REQ date=2026-11-07 page=8 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:30,807 INFO w4.extract EXTRACT done day=2026-11-07 pages=8 rows=144
+2026-12-19 19:39:31,281 INFO w4.retry REQ date=2026-11-05 page=4 attempt=3 status=200 wait=0.00
+2026-12-19 19:39:31,312 INFO w4.retry REQ date=2026-11-05 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:31,349 INFO w4.retry REQ date=2026-11-05 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:31,384 INFO w4.retry REQ date=2026-11-05 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:31,407 INFO w4.retry REQ date=2026-11-05 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:31,426 INFO w4.extract EXTRACT done day=2026-11-05 pages=8 rows=144
+2026-12-19 19:39:31,523 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:39:31,606 INFO w4.load LOAD day=2026-11-03 upserted=6 gold_total=48
+2026-12-19 19:39:31,847 WARNING w4.retry REQ date=2026-11-06 page=3 attempt=3 status=503 wait=8.47
+2026-12-19 19:39:32,444 INFO w4.transform TRANSFORM silver day=2026-11-07 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:39:33,024 INFO w4.transform TRANSFORM silver day=2026-11-05 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:39:34,078 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:39:34,082 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:39:34,123 INFO w4.load LOAD day=2026-11-05 upserted=6 gold_total=48
+2026-12-19 19:39:40,329 INFO w4.retry REQ date=2026-11-06 page=3 attempt=4 status=200 wait=0.00
+2026-12-19 19:39:40,369 INFO w4.retry REQ date=2026-11-06 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:40,403 WARNING w4.retry REQ date=2026-11-06 page=5 attempt=1 status=503 wait=2.10
+2026-12-19 19:39:42,513 INFO w4.retry REQ date=2026-11-06 page=5 attempt=2 status=200 wait=0.00
+2026-12-19 19:39:42,544 INFO w4.retry REQ date=2026-11-06 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:42,574 INFO w4.retry REQ date=2026-11-06 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:42,603 INFO w4.retry REQ date=2026-11-06 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 19:39:42,630 INFO w4.extract EXTRACT done day=2026-11-06 pages=8 rows=144
+2026-12-19 19:39:44,249 INFO w4.transform TRANSFORM silver day=2026-11-06 rows_in=144 rows_out=144 dropped=0
+2026-12-19 19:39:46,450 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:39:46,574 INFO w4.load LOAD day=2026-11-06 upserted=6 gold_total=48
+2026-12-19 19:40:05,499 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 19:40:05,582 INFO w4.load LOAD day=2026-11-07 upserted=6 gold_total=48

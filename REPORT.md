@@ -26,3 +26,7 @@ Gold cədvəlində son sətir sayı: **42** (= 6 sensor × 7 gün). Son `LOAD` l
 ## PM2.5 həddi (35 µg/m³)
 - Ən çox saat həddi aşan: **S92-5**, **2026-11-04** — 10 saat (gündəlik maksimum 61.1)
 - Ən yüksək pik dəyər: **S92-5**, **2026-11-04** — 61.1 (həddi aşan saat: 10)
+
+## Öyrəndiklərim (maraqlı məsləhətlər)
+- `curl -i` ilə gördüm ki, 429 cavabı `Retry-After: 2` başlığı ilə gəlir, 503-də isə belə başlıq yoxdur; buna görə 429-da serverin dediyi qədər gözləyirəm, 503-də isə eksponensial gecikmə (2, 4, 8... san) və jitter işlədirəm.
+- Mock API kodunu oxuyanda gördüm ki, xəta ehtimalı ID-dən hesablanır (`0.15 + (ID % 10)/100`, mənim ID-mdə 0,24) və xətaların üçdə biri 429, qalanı 503-dür; deməli hər tələbənin API-si fərqli dərəcədə etibarsızdır.
