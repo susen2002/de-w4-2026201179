@@ -1,16 +1,214 @@
-2026-12-19 13:16:36,376 INFO DONE day=2026-11-01 gold_total=6
-2026-12-19 13:17:11,495 INFO DONE day=2026-11-02 gold_total=12
-2026-12-19 13:17:36,705 INFO DONE day=2026-11-03 gold_total=18
-2026-12-19 13:18:18,191 INFO DONE day=2026-11-04 gold_total=24
-2026-12-19 13:18:39,161 INFO DONE day=2026-11-05 gold_total=30
-2026-12-19 13:19:04,373 INFO DONE day=2026-11-06 gold_total=36
-2026-12-19 13:19:37,700 INFO DONE day=2026-11-07 gold_total=42
-2026-12-19 13:19:37,716 INFO SUMMARY {'req': 79, 'retries': 23, 's429': 4, 's503': 19}
-2026-12-19 13:20:07,866 INFO DONE day=2026-11-01 gold_total=42
-2026-12-19 13:20:32,830 INFO DONE day=2026-11-02 gold_total=42
-2026-12-19 13:20:53,592 INFO DONE day=2026-11-03 gold_total=42
-2026-12-19 13:21:29,086 INFO DONE day=2026-11-04 gold_total=42
-2026-12-19 13:22:09,027 INFO DONE day=2026-11-05 gold_total=42
-2026-12-19 13:22:42,255 INFO DONE day=2026-11-06 gold_total=42
-2026-12-19 13:23:15,586 INFO DONE day=2026-11-07 gold_total=42
-2026-12-19 13:23:15,601 INFO SUMMARY {'req': 79, 'retries': 23, 's429': 11, 's503': 12}
+2026-12-19 18:32:31,534 INFO w4.pipeline RUN_START from=2026-11-01 to=2026-11-07
+2026-12-19 18:32:31,536 INFO w4.extract EXTRACT start day=2026-11-01
+2026-12-19 18:32:33,609 INFO w4.retry REQ date=2026-11-01 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:35,659 INFO w4.retry REQ date=2026-11-01 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:37,719 WARNING w4.retry REQ date=2026-11-01 page=3 attempt=1 status=503 wait=2.68
+2026-12-19 18:32:42,444 INFO w4.retry REQ date=2026-11-01 page=3 attempt=2 status=200 wait=0.00
+2026-12-19 18:32:44,493 INFO w4.retry REQ date=2026-11-01 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:46,551 INFO w4.retry REQ date=2026-11-01 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:48,614 INFO w4.retry REQ date=2026-11-01 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:50,653 INFO w4.retry REQ date=2026-11-01 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:52,703 INFO w4.retry REQ date=2026-11-01 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:52,705 INFO w4.extract EXTRACT done day=2026-11-01 pages=8 rows=144
+2026-12-19 18:32:53,113 INFO w4.transform TRANSFORM silver day=2026-11-01 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:32:54,862 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:32:54,928 INFO w4.load LOAD day=2026-11-01 upserted=6 gold_total=6
+2026-12-19 18:32:54,939 INFO w4.extract EXTRACT start day=2026-11-02
+2026-12-19 18:32:57,004 INFO w4.retry REQ date=2026-11-02 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:32:59,036 INFO w4.retry REQ date=2026-11-02 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:01,132 INFO w4.retry REQ date=2026-11-02 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:03,172 INFO w4.retry REQ date=2026-11-02 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:05,227 WARNING w4.retry REQ date=2026-11-02 page=5 attempt=1 status=429 wait=2.85
+2026-12-19 18:33:10,138 INFO w4.retry REQ date=2026-11-02 page=5 attempt=2 status=200 wait=0.00
+2026-12-19 18:33:12,182 INFO w4.retry REQ date=2026-11-02 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:14,215 WARNING w4.retry REQ date=2026-11-02 page=7 attempt=1 status=503 wait=2.88
+2026-12-19 18:33:19,132 WARNING w4.retry REQ date=2026-11-02 page=7 attempt=2 status=503 wait=4.41
+2026-12-19 18:33:25,591 INFO w4.retry REQ date=2026-11-02 page=7 attempt=3 status=200 wait=0.00
+2026-12-19 18:33:27,637 INFO w4.retry REQ date=2026-11-02 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:27,641 INFO w4.extract EXTRACT done day=2026-11-02 pages=8 rows=144
+2026-12-19 18:33:27,661 INFO w4.transform TRANSFORM silver day=2026-11-02 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:33:27,681 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:33:27,734 INFO w4.load LOAD day=2026-11-02 upserted=6 gold_total=12
+2026-12-19 18:33:27,749 INFO w4.extract EXTRACT start day=2026-11-03
+2026-12-19 18:33:29,811 INFO w4.retry REQ date=2026-11-03 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:31,866 INFO w4.retry REQ date=2026-11-03 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:33,926 INFO w4.retry REQ date=2026-11-03 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:35,985 INFO w4.retry REQ date=2026-11-03 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:38,034 INFO w4.retry REQ date=2026-11-03 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:40,097 WARNING w4.retry REQ date=2026-11-03 page=6 attempt=1 status=429 wait=2.17
+2026-12-19 18:33:44,322 INFO w4.retry REQ date=2026-11-03 page=6 attempt=2 status=200 wait=0.00
+2026-12-19 18:33:46,363 WARNING w4.retry REQ date=2026-11-03 page=7 attempt=1 status=503 wait=2.46
+2026-12-19 18:33:50,888 INFO w4.retry REQ date=2026-11-03 page=7 attempt=2 status=200 wait=0.00
+2026-12-19 18:33:52,952 INFO w4.retry REQ date=2026-11-03 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:33:52,955 INFO w4.extract EXTRACT done day=2026-11-03 pages=8 rows=144
+2026-12-19 18:33:52,977 INFO w4.transform TRANSFORM silver day=2026-11-03 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:33:52,995 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:33:53,043 INFO w4.load LOAD day=2026-11-03 upserted=6 gold_total=18
+2026-12-19 18:33:53,059 INFO w4.extract EXTRACT start day=2026-11-04
+2026-12-19 18:33:55,107 WARNING w4.retry REQ date=2026-11-04 page=1 attempt=1 status=503 wait=2.53
+2026-12-19 18:33:59,688 INFO w4.retry REQ date=2026-11-04 page=1 attempt=2 status=200 wait=0.00
+2026-12-19 18:34:01,716 WARNING w4.retry REQ date=2026-11-04 page=2 attempt=1 status=503 wait=2.96
+2026-12-19 18:34:06,722 INFO w4.retry REQ date=2026-11-04 page=2 attempt=2 status=200 wait=0.00
+2026-12-19 18:34:08,792 INFO w4.retry REQ date=2026-11-04 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:10,844 INFO w4.retry REQ date=2026-11-04 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:12,906 INFO w4.retry REQ date=2026-11-04 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:14,969 WARNING w4.retry REQ date=2026-11-04 page=6 attempt=1 status=429 wait=2.54
+2026-12-19 18:34:19,563 INFO w4.retry REQ date=2026-11-04 page=6 attempt=2 status=200 wait=0.00
+2026-12-19 18:34:21,621 WARNING w4.retry REQ date=2026-11-04 page=7 attempt=1 status=503 wait=2.66
+2026-12-19 18:34:26,314 INFO w4.retry REQ date=2026-11-04 page=7 attempt=2 status=200 wait=0.00
+2026-12-19 18:34:28,370 INFO w4.retry REQ date=2026-11-04 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:28,373 INFO w4.extract EXTRACT done day=2026-11-04 pages=8 rows=144
+2026-12-19 18:34:28,394 INFO w4.transform TRANSFORM silver day=2026-11-04 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:34:28,416 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:34:28,529 INFO w4.load LOAD day=2026-11-04 upserted=6 gold_total=24
+2026-12-19 18:34:28,549 INFO w4.extract EXTRACT start day=2026-11-05
+2026-12-19 18:34:30,612 WARNING w4.retry REQ date=2026-11-05 page=1 attempt=1 status=503 wait=2.37
+2026-12-19 18:34:35,025 WARNING w4.retry REQ date=2026-11-05 page=1 attempt=2 status=503 wait=4.78
+2026-12-19 18:34:41,855 INFO w4.retry REQ date=2026-11-05 page=1 attempt=3 status=200 wait=0.00
+2026-12-19 18:34:43,901 INFO w4.retry REQ date=2026-11-05 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:45,937 INFO w4.retry REQ date=2026-11-05 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:47,999 INFO w4.retry REQ date=2026-11-05 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:50,043 INFO w4.retry REQ date=2026-11-05 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:34:52,088 WARNING w4.retry REQ date=2026-11-05 page=6 attempt=1 status=503 wait=2.80
+2026-12-19 18:34:56,945 INFO w4.retry REQ date=2026-11-05 page=6 attempt=2 status=200 wait=0.00
+2026-12-19 18:34:59,022 INFO w4.retry REQ date=2026-11-05 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:01,062 INFO w4.retry REQ date=2026-11-05 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:01,065 INFO w4.extract EXTRACT done day=2026-11-05 pages=8 rows=144
+2026-12-19 18:35:01,087 INFO w4.transform TRANSFORM silver day=2026-11-05 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:35:01,106 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:35:01,155 INFO w4.load LOAD day=2026-11-05 upserted=6 gold_total=30
+2026-12-19 18:35:01,168 INFO w4.extract EXTRACT start day=2026-11-06
+2026-12-19 18:35:03,221 INFO w4.retry REQ date=2026-11-06 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:05,287 INFO w4.retry REQ date=2026-11-06 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:07,314 INFO w4.retry REQ date=2026-11-06 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:09,358 INFO w4.retry REQ date=2026-11-06 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:11,421 INFO w4.retry REQ date=2026-11-06 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:13,456 INFO w4.retry REQ date=2026-11-06 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:15,530 WARNING w4.retry REQ date=2026-11-06 page=7 attempt=1 status=503 wait=2.77
+2026-12-19 18:35:20,349 INFO w4.retry REQ date=2026-11-06 page=7 attempt=2 status=200 wait=0.00
+2026-12-19 18:35:22,411 INFO w4.retry REQ date=2026-11-06 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:22,414 INFO w4.extract EXTRACT done day=2026-11-06 pages=8 rows=144
+2026-12-19 18:35:22,435 INFO w4.transform TRANSFORM silver day=2026-11-06 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:35:22,453 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:35:22,501 INFO w4.load LOAD day=2026-11-06 upserted=6 gold_total=36
+2026-12-19 18:35:22,515 INFO w4.extract EXTRACT start day=2026-11-07
+2026-12-19 18:35:24,551 WARNING w4.retry REQ date=2026-11-07 page=1 attempt=1 status=503 wait=2.09
+2026-12-19 18:35:28,726 WARNING w4.retry REQ date=2026-11-07 page=1 attempt=2 status=503 wait=4.37
+2026-12-19 18:35:35,144 WARNING w4.retry REQ date=2026-11-07 page=1 attempt=3 status=503 wait=8.98
+2026-12-19 18:35:46,190 WARNING w4.retry REQ date=2026-11-07 page=1 attempt=4 status=429 wait=2.43
+2026-12-19 18:35:50,676 INFO w4.retry REQ date=2026-11-07 page=1 attempt=5 status=200 wait=0.00
+2026-12-19 18:35:52,749 INFO w4.retry REQ date=2026-11-07 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:54,813 INFO w4.retry REQ date=2026-11-07 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:56,860 INFO w4.retry REQ date=2026-11-07 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:35:58,922 WARNING w4.retry REQ date=2026-11-07 page=5 attempt=1 status=503 wait=2.34
+2026-12-19 18:36:03,320 WARNING w4.retry REQ date=2026-11-07 page=5 attempt=2 status=503 wait=4.26
+2026-12-19 18:36:09,621 INFO w4.retry REQ date=2026-11-07 page=5 attempt=3 status=200 wait=0.00
+2026-12-19 18:36:11,642 INFO w4.retry REQ date=2026-11-07 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:36:13,683 INFO w4.retry REQ date=2026-11-07 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:36:15,745 INFO w4.retry REQ date=2026-11-07 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:36:15,747 INFO w4.extract EXTRACT done day=2026-11-07 pages=8 rows=144
+2026-12-19 18:36:15,768 INFO w4.transform TRANSFORM silver day=2026-11-07 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:36:15,788 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:36:15,832 INFO w4.load LOAD day=2026-11-07 upserted=6 gold_total=42
+2026-12-19 18:36:15,844 INFO w4.pipeline RUN_END from=2026-11-01 to=2026-11-07
+2026-12-19 18:40:49,621 INFO w4.pipeline RUN_START from=2026-11-01 to=2026-11-07
+2026-12-19 18:40:49,624 INFO w4.extract EXTRACT start day=2026-11-01
+2026-12-19 18:40:51,678 WARNING w4.retry REQ date=2026-11-01 page=1 attempt=1 status=503 wait=2.76
+2026-12-19 18:40:56,512 INFO w4.retry REQ date=2026-11-01 page=1 attempt=2 status=200 wait=0.00
+2026-12-19 18:40:58,555 INFO w4.retry REQ date=2026-11-01 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:00,639 INFO w4.retry REQ date=2026-11-01 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:02,705 INFO w4.retry REQ date=2026-11-01 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:04,752 INFO w4.retry REQ date=2026-11-01 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:06,802 INFO w4.retry REQ date=2026-11-01 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:08,869 INFO w4.retry REQ date=2026-11-01 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:10,937 INFO w4.retry REQ date=2026-11-01 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:10,941 INFO w4.extract EXTRACT done day=2026-11-01 pages=8 rows=144
+2026-12-19 18:41:10,995 INFO w4.transform TRANSFORM silver day=2026-11-01 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:41:11,032 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:41:11,091 INFO w4.load LOAD day=2026-11-01 upserted=6 gold_total=42
+2026-12-19 18:41:11,100 INFO w4.extract EXTRACT start day=2026-11-02
+2026-12-19 18:41:13,144 INFO w4.retry REQ date=2026-11-02 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:15,206 INFO w4.retry REQ date=2026-11-02 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:17,274 INFO w4.retry REQ date=2026-11-02 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:19,336 INFO w4.retry REQ date=2026-11-02 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:21,410 WARNING w4.retry REQ date=2026-11-02 page=5 attempt=1 status=503 wait=2.30
+2026-12-19 18:41:25,762 WARNING w4.retry REQ date=2026-11-02 page=5 attempt=2 status=503 wait=4.56
+2026-12-19 18:41:32,392 INFO w4.retry REQ date=2026-11-02 page=5 attempt=3 status=200 wait=0.00
+2026-12-19 18:41:34,464 INFO w4.retry REQ date=2026-11-02 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:36,528 INFO w4.retry REQ date=2026-11-02 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:38,575 INFO w4.retry REQ date=2026-11-02 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:38,577 INFO w4.extract EXTRACT done day=2026-11-02 pages=8 rows=144
+2026-12-19 18:41:38,591 INFO w4.transform TRANSFORM silver day=2026-11-02 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:41:38,602 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:41:38,641 INFO w4.load LOAD day=2026-11-02 upserted=6 gold_total=42
+2026-12-19 18:41:38,651 INFO w4.extract EXTRACT start day=2026-11-03
+2026-12-19 18:41:40,719 INFO w4.retry REQ date=2026-11-03 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:42,803 INFO w4.retry REQ date=2026-11-03 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:44,885 WARNING w4.retry REQ date=2026-11-03 page=3 attempt=1 status=429 wait=2.14
+2026-12-19 18:41:49,092 INFO w4.retry REQ date=2026-11-03 page=3 attempt=2 status=200 wait=0.00
+2026-12-19 18:41:51,138 INFO w4.retry REQ date=2026-11-03 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:53,222 INFO w4.retry REQ date=2026-11-03 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:55,273 INFO w4.retry REQ date=2026-11-03 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:57,332 INFO w4.retry REQ date=2026-11-03 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:59,385 INFO w4.retry REQ date=2026-11-03 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:41:59,389 INFO w4.extract EXTRACT done day=2026-11-03 pages=8 rows=144
+2026-12-19 18:41:59,405 INFO w4.transform TRANSFORM silver day=2026-11-03 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:41:59,421 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:41:59,463 INFO w4.load LOAD day=2026-11-03 upserted=6 gold_total=42
+2026-12-19 18:41:59,472 INFO w4.extract EXTRACT start day=2026-11-04
+2026-12-19 18:42:01,555 INFO w4.retry REQ date=2026-11-04 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:03,638 INFO w4.retry REQ date=2026-11-04 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:05,720 INFO w4.retry REQ date=2026-11-04 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:07,787 INFO w4.retry REQ date=2026-11-04 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:09,832 WARNING w4.retry REQ date=2026-11-04 page=5 attempt=1 status=503 wait=2.74
+2026-12-19 18:42:14,650 INFO w4.retry REQ date=2026-11-04 page=5 attempt=2 status=200 wait=0.00
+2026-12-19 18:42:16,716 WARNING w4.retry REQ date=2026-11-04 page=6 attempt=1 status=503 wait=2.46
+2026-12-19 18:42:21,260 INFO w4.retry REQ date=2026-11-04 page=6 attempt=2 status=200 wait=0.00
+2026-12-19 18:42:23,334 INFO w4.retry REQ date=2026-11-04 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:25,406 INFO w4.retry REQ date=2026-11-04 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:25,409 INFO w4.extract EXTRACT done day=2026-11-04 pages=8 rows=144
+2026-12-19 18:42:25,426 INFO w4.transform TRANSFORM silver day=2026-11-04 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:42:25,445 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:42:25,496 INFO w4.load LOAD day=2026-11-04 upserted=6 gold_total=42
+2026-12-19 18:42:25,506 INFO w4.extract EXTRACT start day=2026-11-05
+2026-12-19 18:42:27,538 WARNING w4.retry REQ date=2026-11-05 page=1 attempt=1 status=503 wait=2.36
+2026-12-19 18:42:31,973 INFO w4.retry REQ date=2026-11-05 page=1 attempt=2 status=200 wait=0.00
+2026-12-19 18:42:34,047 INFO w4.retry REQ date=2026-11-05 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:36,090 INFO w4.retry REQ date=2026-11-05 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:38,147 INFO w4.retry REQ date=2026-11-05 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:40,232 INFO w4.retry REQ date=2026-11-05 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:42,280 INFO w4.retry REQ date=2026-11-05 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:44,366 INFO w4.retry REQ date=2026-11-05 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:46,434 INFO w4.retry REQ date=2026-11-05 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:46,438 INFO w4.extract EXTRACT done day=2026-11-05 pages=8 rows=144
+2026-12-19 18:42:46,453 INFO w4.transform TRANSFORM silver day=2026-11-05 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:42:46,471 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:42:46,515 INFO w4.load LOAD day=2026-11-05 upserted=6 gold_total=42
+2026-12-19 18:42:46,524 INFO w4.extract EXTRACT start day=2026-11-06
+2026-12-19 18:42:48,591 INFO w4.retry REQ date=2026-11-06 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:50,637 INFO w4.retry REQ date=2026-11-06 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:52,717 INFO w4.retry REQ date=2026-11-06 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:42:54,790 WARNING w4.retry REQ date=2026-11-06 page=4 attempt=1 status=503 wait=2.83
+2026-12-19 18:42:59,723 INFO w4.retry REQ date=2026-11-06 page=4 attempt=2 status=200 wait=0.00
+2026-12-19 18:43:01,805 INFO w4.retry REQ date=2026-11-06 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:03,870 INFO w4.retry REQ date=2026-11-06 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:05,932 INFO w4.retry REQ date=2026-11-06 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:07,997 INFO w4.retry REQ date=2026-11-06 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:08,000 INFO w4.extract EXTRACT done day=2026-11-06 pages=8 rows=144
+2026-12-19 18:43:08,018 INFO w4.transform TRANSFORM silver day=2026-11-06 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:43:08,035 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:43:08,073 INFO w4.load LOAD day=2026-11-06 upserted=6 gold_total=42
+2026-12-19 18:43:08,082 INFO w4.extract EXTRACT start day=2026-11-07
+2026-12-19 18:43:10,151 INFO w4.retry REQ date=2026-11-07 page=1 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:12,190 INFO w4.retry REQ date=2026-11-07 page=2 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:14,221 INFO w4.retry REQ date=2026-11-07 page=3 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:16,292 INFO w4.retry REQ date=2026-11-07 page=4 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:18,366 INFO w4.retry REQ date=2026-11-07 page=5 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:20,410 INFO w4.retry REQ date=2026-11-07 page=6 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:22,486 INFO w4.retry REQ date=2026-11-07 page=7 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:24,549 INFO w4.retry REQ date=2026-11-07 page=8 attempt=1 status=200 wait=0.00
+2026-12-19 18:43:24,552 INFO w4.extract EXTRACT done day=2026-11-07 pages=8 rows=144
+2026-12-19 18:43:24,569 INFO w4.transform TRANSFORM silver day=2026-11-07 rows_in=144 rows_out=144 dropped=0
+2026-12-19 18:43:24,586 INFO w4.transform TRANSFORM gold rows_in=144 rows_out=6
+2026-12-19 18:43:24,624 INFO w4.load LOAD day=2026-11-07 upserted=6 gold_total=42
+2026-12-19 18:43:24,631 INFO w4.pipeline RUN_END from=2026-11-01 to=2026-11-07

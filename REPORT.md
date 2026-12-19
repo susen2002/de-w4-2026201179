@@ -1,5 +1,28 @@
-# Week 4 Pipeline Report (2026201179)
-- City / Sensors: Qabala, 6 sensors (http://localhost:8000/v1/readings)
-- Backfill Range: 2026-11-01 to 2026-11-07
-- Run 1: req=79, retries=23, s429=4, s503=19, gold_total=42
-- Run 2 (Idempotency): req=79, retries=23, s429=11, s503=12, gold_total=42
+# Həftə 4 hesabatı — 2026201179
+
+Şəhər: **Qəbələ**, sensor sayı: **6**, dövr: 2026-11-01 – 2026-11-07.
+Bütün rəqəmlər `logs/pipeline.log` (`REQ ...` sətirləri) və `gold_sensor_daily` cədvəlindən `python -m src.report` ilə hesablanıb.
+
+## Sorğu statistikası (log faylından, 2 pipeline işə salınması üzrə cəmi)
+| Göstərici | Dəyər |
+|---|---|
+| Cəmi HTTP sorğusu | 140 |
+| 429 cavabı | 5 |
+| 503 cavabı | 23 |
+| Digər xəta (şəbəkə/5xx) | 0 |
+| Təkrar cəhd (uğursuz sorğu sayı) | 28 |
+| Ən uzun gözləmə (san) | 8.98 (`date=2026-11-07 page=1`) |
+
+## İdempotentlik sübutu
+Gold cədvəlində son sətir sayı: **42** (= 6 sensor × 7 gün). Son `LOAD` log sətirləri (gold_total dəyişmir):
+  - `INFO w4.load LOAD day=2026-11-01 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-02 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-03 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-04 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-05 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-06 upserted=6 gold_total=42`
+  - `INFO w4.load LOAD day=2026-11-07 upserted=6 gold_total=42`
+
+## PM2.5 həddi (35 µg/m³)
+- Ən çox saat həddi aşan: **S92-5**, **2026-11-04** — 10 saat (gündəlik maksimum 61.1)
+- Ən yüksək pik dəyər: **S92-5**, **2026-11-04** — 61.1 (həddi aşan saat: 10)
